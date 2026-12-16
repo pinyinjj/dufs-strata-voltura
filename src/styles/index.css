@@ -1,0 +1,617 @@
+@import 'tailwindcss';
+@import 'highlight.js/styles/github-dark-dimmed.css';
+
+@theme reference {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-elevated: var(--color-elevated);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-text: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-dim: var(--color-dim);
+  --color-accent: var(--color-accent);
+  --color-accent-hi: var(--color-accent-hi);
+  --color-accent-lo: var(--color-accent-lo);
+  --color-accent-deep: var(--color-accent-deep);
+  --color-accent-dim: var(--color-accent-dim);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-on-accent: var(--color-on-accent);
+  --color-citrine: var(--color-citrine);
+  --color-red: var(--color-red);
+  --color-green: var(--color-green);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--color-accent);
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+:root.light {
+  --checkbox-stroke: color-mix(in srgb, var(--color-accent) 65%, black);
+  color-scheme: light;
+}
+
+:root.light .hljs {
+  background: #e4e8d8 !important;
+  color: #14181a !important;
+}
+:root.light .hljs-keyword,
+:root.light .hljs-selector-tag {
+  color: #7c3aed !important;
+}
+:root.light .hljs-string,
+:root.light .hljs-attr {
+  color: #1d7a34 !important;
+}
+:root.light .hljs-comment {
+  color: #575f54 !important;
+}
+:root.light .hljs-number {
+  color: #b45309 !important;
+}
+:root.light .hljs-title,
+:root.light .hljs-function {
+  color: #1d63b8 !important;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+}
+
+@media (min-width: 40rem) {
+  html {
+    scroll-padding-top: 8.5rem;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(16, 20, 26, 0.76);
+  backdrop-filter: blur(8px);
+}
+
+@utility tap {
+  @media (pointer: coarse) {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -6px -3px;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.75rem);
+}
+
+/* Voltura Secondary & Ghost Pill Buttons */
+.v-btn-outline {
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.v-btn-outline:hover {
+  color: var(--color-text);
+  border-color: var(--color-muted);
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+}
+
+.v-btn-ghost {
+  color: var(--color-muted);
+}
+
+.v-btn-ghost:hover {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+}
+
+/* Voltura 1:1 Primary Acid-Lime Pill CTA */
+.v-btn-primary {
+  --v-btn-ring: color-mix(in srgb, var(--color-accent) 28%, transparent);
+  --v-btn-ring-hover: color-mix(in srgb, var(--color-accent) 44%, transparent);
+  --v-btn-glow: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --v-btn-glow-hover: color-mix(in srgb, var(--color-accent) 65%, transparent);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-accent-deep);
+  background: radial-gradient(120% 90% at 20% 0%, var(--color-accent-hi) 0%, var(--color-accent) 55%, var(--color-accent-deep) 100%);
+  color: var(--color-on-accent);
+  box-shadow:
+    0 0 0 1px var(--v-btn-ring),
+    0 10px 26px -10px var(--v-btn-glow);
+}
+
+.v-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 40% at 80% 100%, rgba(255, 255, 255, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.v-btn-primary:hover {
+  box-shadow:
+    0 0 0 1px var(--v-btn-ring-hover),
+    0 14px 36px -8px var(--v-btn-glow-hover);
+}
+
+.v-btn-primary:active {
+  box-shadow: 0 6px 18px -6px var(--v-btn-glow-hover);
+}
+
+.v-btn-primary:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-bg),
+    0 0 0 4px var(--color-accent),
+    0 10px 26px -10px var(--v-btn-glow);
+}
+
+/* Voltura Luminous Focal Card (Selection Bar / Featured Card) */
+.v-focal-card {
+  --checkbox-fill: #14181a;
+  --checkbox-stroke: #14181a;
+  --checkbox-ink: var(--color-accent);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-accent-deep);
+  border-radius: 22px;
+  background: radial-gradient(120% 95% at 15% 0%, var(--color-accent-hi) 0%, var(--color-accent) 55%, var(--color-accent-lo) 100%);
+  color: var(--color-on-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent),
+    0 18px 50px -14px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+.v-focal-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 40% at 85% 100%, rgba(255, 255, 255, 0.24), transparent 70%);
+  pointer-events: none;
+}
+
+.v-btn-focal {
+  border: 1px solid rgba(20, 24, 26, 0.2);
+  background: #14181a;
+  color: var(--color-accent);
+}
+
+.v-btn-focal:hover {
+  background: #0c1011;
+}
+
+.v-btn-focal:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-accent),
+    0 0 0 4px #14181a;
+}
+
+.v-btn-focal-danger {
+  border: 1px solid rgba(20, 24, 26, 0.2);
+  background: rgba(0, 0, 0, 0.14);
+  color: var(--color-on-accent);
+}
+
+.v-btn-focal-danger:hover {
+  background: #ec6a5e;
+  border-color: #ec6a5e;
+  color: #ffffff;
+}
+
+/* Light Theme Daylight Refinements */
+:root.light .v-btn-outline {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1px 2px rgba(20, 24, 26, 0.05);
+}
+
+:root.light .v-btn-outline:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-elevated);
+}
+
+:root.light .v-btn-ghost {
+  color: var(--color-muted);
+}
+
+:root.light .v-btn-ghost:hover {
+  color: var(--color-text);
+  background: rgba(20, 24, 26, 0.06);
+}
+
+:root.light .v-btn-primary {
+  --v-btn-ring: color-mix(in srgb, color-mix(in srgb, var(--color-accent) 65%, #3f4d08) 32%, transparent);
+  --v-btn-ring-hover: color-mix(in srgb, color-mix(in srgb, var(--color-accent) 65%, #3f4d08) 52%, transparent);
+  --v-btn-glow: color-mix(in srgb, color-mix(in srgb, var(--color-accent) 62%, #4a5a0a) 45%, transparent);
+  --v-btn-glow-hover: color-mix(in srgb, color-mix(in srgb, var(--color-accent) 62%, #4a5a0a) 68%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 68%, black);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 72%, white) 0%, var(--color-accent) 100%);
+}
+
+:root.light .v-btn-primary::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 55%);
+}
+
+:root.light .v-btn-primary:hover {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 60%, white) 0%, color-mix(in srgb, var(--color-accent) 88%, white) 100%);
+}
+
+:root.light .v-focal-card {
+  --checkbox-ink: #ffffff;
+  border-color: color-mix(in srgb, var(--color-accent) 68%, black);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 76%, white) 0%, var(--color-accent) 100%);
+  box-shadow:
+    0 16px 40px -12px rgba(20, 24, 26, 0.2),
+    0 0 0 1px rgba(20, 24, 26, 0.05);
+}
+
+:root.light .v-btn-focal {
+  border: 1px solid rgba(20, 24, 26, 0.14);
+  background: #ffffff;
+  color: #14181a;
+  box-shadow: 0 1px 3px rgba(20, 24, 26, 0.1);
+}
+
+:root.light .v-btn-focal:hover {
+  background: #f4f6ef;
+  border-color: rgba(20, 24, 26, 0.24);
+}
+
+:root.light .v-btn-focal-danger {
+  border: 1px solid rgba(201, 67, 56, 0.28);
+  background: rgba(255, 255, 255, 0.88);
+  color: #b43228;
+  box-shadow: 0 1px 3px rgba(20, 24, 26, 0.08);
+}
+
+:root.light .v-btn-focal-danger:hover {
+  background: #c94338;
+  border-color: #c94338;
+  color: #ffffff;
+}
+
+:root.light .v-search,
+:root.light .v-input {
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(20, 24, 26, 0.04);
+}
+
+:root.light .v-sort-active {
+  background: var(--color-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--color-border),
+    0 1px 2px rgba(20, 24, 26, 0.05);
+}
+
+:root.light .v-toggle {
+  background: var(--color-elevated);
+  border-color: var(--color-border);
+}
+
+:root.light .v-toggle-thumb {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(20, 24, 26, 0.22);
+}
+
+/* Voltura Pill Search Input */
+.v-search {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
+  transition:
+    border-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.v-search:hover {
+  border-color: var(--color-border-strong);
+}
+
+.v-search:focus-within {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.v-search:focus-within .v-search-icon {
+  color: var(--color-accent-ink);
+}
+
+/* Voltura Pill Input (Dialogs) */
+.v-input {
+  height: 44px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  outline: none;
+  transition:
+    border-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.v-input:hover {
+  border-color: var(--color-border-strong);
+}
+
+.v-input:focus {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+/* Voltura Toggle Switch (44x24 track, 18x18 thumb) */
+.v-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  cursor: pointer;
+  transition:
+    background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.v-toggle[data-checked='true'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent-deep);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 18%, transparent),
+    0 6px 18px -6px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+.v-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-muted);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.v-toggle[data-checked='true'] .v-toggle-thumb {
+  transform: translateX(20px);
+  background: var(--color-on-accent);
+}
+
+.v-toggle:has(input:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--color-bg),
+    0 0 0 4px var(--color-accent);
+}
+
+/* Voltura Segmented Distribution Bar */
+.v-dist-bar:hover .v-dist-seg {
+  filter: brightness(0.82);
+}
+
+.v-dist-bar .v-dist-seg:hover {
+  filter: brightness(1.12);
+}
+
+/* Voltura 5-Bar Live Signal Equalizer */
+.v-loader-bar {
+  width: 3px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 6px 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
+  animation: voltura-loader-pulse 1s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+.v-loader-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  animation: voltura-loader-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes voltura-loader-pulse {
+  0%,
+  100% {
+    height: 6px;
+    opacity: 0.45;
+  }
+  50% {
+    height: 20px;
+    opacity: 1;
+  }
+}
+
+@keyframes voltura-loader-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes load {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* markdown styles */
+.md-body {
+  line-height: 1.7;
+}
+.md-body h1 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.75rem;
+}
+.md-body h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem;
+}
+.md-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+.md-body p {
+  margin: 0.5rem 0;
+}
+.md-body ul,
+.md-body ol {
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+.md-body li {
+  margin: 0.25rem 0;
+}
+.md-body code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-elevated);
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+}
+.md-body pre {
+  margin: 0.75rem 0;
+  border-radius: 14px;
+  overflow-x: auto;
+}
+.md-body pre code {
+  background: none;
+  padding: 1rem;
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.md-body blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1rem;
+  color: var(--color-muted);
+  margin: 0.5rem 0;
+}
+.md-body a {
+  color: var(--color-accent-ink);
+  text-decoration: underline;
+}
+.md-body hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1rem 0;
+}
+.md-body table {
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  width: 100%;
+}
+.md-body th,
+.md-body td {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.md-body th {
+  background: var(--color-elevated);
+  font-weight: 500;
+}
