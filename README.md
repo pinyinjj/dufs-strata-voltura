@@ -6,6 +6,18 @@ A Voltura-inspired dark-luxe & daylight custom frontend theme for [dufs](https:/
 
 ---
 
+## Preview
+
+| Dark Theme | Light Theme |
+| :---: | :---: |
+| ![Voltura Dark Theme](./assets/preview-dark.png) | ![Voltura Light Theme](./assets/preview-light.png) |
+
+| Login (Dark) | Login (Light) |
+| :---: | :---: |
+| ![Login Dialog Dark](./assets/preview-login-dark.png) | ![Login Dialog Light](./assets/preview-login-light.png) |
+
+---
+
 ## Features
 
 - **Voltura Dark & Daylight Themes** — Deep charcoal-olive `#15191a` / `#1d2123` surfaces paired with `#d3f23f` acid-lime accents in dark mode, plus a tuned `#f4f6ef` / `#ffffff` daylight palette with matching hover glows and high-contrast controls.
