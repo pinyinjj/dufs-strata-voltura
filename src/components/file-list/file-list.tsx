@@ -121,6 +121,11 @@ const FileList = (props: FileListPropsType) => {
               </span>
               <span className="font-mono text-sm">..</span>
             </span>
+            {parent_over && (
+              <span className="col-start-5 justify-self-end max-sm:hidden inline-flex items-center h-7 px-3 rounded-full bg-accent text-on-accent text-xs font-mono font-semibold whitespace-nowrap shadow-[0_0_14px_-2px_var(--color-accent)]">
+                drop to move
+              </span>
+            )}
           </a>
         )}
 

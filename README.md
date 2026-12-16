@@ -16,6 +16,10 @@ A Voltura-inspired dark-luxe & daylight custom frontend theme for [dufs](https:/
 | :---: | :---: |
 | ![Login Dialog Dark](./assets/preview-login-dark.png) | ![Login Dialog Light](./assets/preview-login-light.png) |
 
+### Drag-and-Drop Move
+
+![Drag and Drop Move](./assets/preview-drag-move.png)
+
 ---
 
 ## Features

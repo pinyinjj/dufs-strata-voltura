@@ -156,7 +156,7 @@ const FileRow = ({
         grid(selecting),
         'group relative min-h-[60px] py-2.5 px-5 border-b border-border last:border-b-0 transition-[background-color,box-shadow,opacity] duration-[120ms] [-webkit-touch-callout:none]',
         can_move && 'cursor-grab active:cursor-grabbing',
-        is_dragging && 'opacity-45',
+        is_dragging && 'opacity-65 border-dashed',
         drop_over ? 'bg-accent-dim ring-2 ring-inset ring-accent shadow-[0_0_20px_-6px_var(--color-accent)]' : is_selected ? 'bg-accent-dim' : 'hover:bg-text/[0.03]',
       )}
     >
@@ -196,37 +196,47 @@ const FileRow = ({
       <span className="text-[13px] text-text font-mono tabular-nums justify-self-end sm:justify-self-start whitespace-nowrap">{format_size(entry)}</span>
 
       <div className={cx('relative z-[1] flex items-center justify-end gap-1', selecting && 'max-sm:hidden')}>
-        <span className="hidden sm:flex [@media(hover:none)]:hidden items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-[120ms]">
-          <button
-            draggable={false}
-            onClick={() => on_copy_link(entry)}
-            className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-transparent text-muted hover:text-text hover:border-border-strong hover:bg-text/[0.05] cursor-pointer"
-            aria-label="copy link"
-            title="copy link"
-          >
-            <LinkIcon className="w-4 h-4 shrink-0" />
-          </button>
-          {(!dir || can_archive) && (
-            <a
+        {drop_over ? (
+          <span className="inline-flex items-center h-7 px-3 rounded-full bg-accent text-on-accent text-xs font-mono font-semibold whitespace-nowrap shadow-[0_0_14px_-2px_var(--color-accent)]">
+            drop to move
+          </span>
+        ) : is_dragging ? (
+          <span className="inline-flex items-center h-7 px-3 rounded-full border border-accent/50 bg-accent-dim text-accent-ink text-xs font-mono font-medium whitespace-nowrap">moving…</span>
+        ) : (
+          <>
+            <span className="hidden sm:flex [@media(hover:none)]:hidden items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-[120ms]">
+              <button
+                draggable={false}
+                onClick={() => on_copy_link(entry)}
+                className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-transparent text-muted hover:text-text hover:border-border-strong hover:bg-text/[0.05] cursor-pointer"
+                aria-label="copy link"
+                title="copy link"
+              >
+                <LinkIcon className="w-4 h-4 shrink-0" />
+              </button>
+              {(!dir || can_archive) && (
+                <a
+                  draggable={false}
+                  href={dir ? `${url}?zip` : url}
+                  download={dir ? `${name}.zip` : name}
+                  className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-transparent text-muted hover:text-text hover:border-border-strong hover:bg-text/[0.05]"
+                  aria-label={dir ? 'download as zip' : 'download'}
+                  title={dir ? 'download as zip' : 'download'}
+                >
+                  <DownloadIcon className="w-4 h-4 shrink-0" />
+                </a>
+              )}
+            </span>
+            <button
               draggable={false}
-              href={dir ? `${url}?zip` : url}
-              download={dir ? `${name}.zip` : name}
-              className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-transparent text-muted hover:text-text hover:border-border-strong hover:bg-text/[0.05]"
-              aria-label={dir ? 'download as zip' : 'download'}
-              title={dir ? 'download as zip' : 'download'}
+              onClick={event => on_menu(entry, ...anchor_of(event, 4))}
+              className="tap w-9 h-9 max-sm:w-10 max-sm:h-10 inline-flex items-center justify-center rounded-full text-muted hover:text-text hover:bg-text/[0.06] cursor-pointer"
+              aria-label={`actions for ${entry.name}`}
             >
-              <DownloadIcon className="w-4 h-4 shrink-0" />
-            </a>
-          )}
-        </span>
-        <button
-          draggable={false}
-          onClick={event => on_menu(entry, ...anchor_of(event, 4))}
-          className="tap w-9 h-9 max-sm:w-10 max-sm:h-10 inline-flex items-center justify-center rounded-full text-muted hover:text-text hover:bg-text/[0.06] cursor-pointer"
-          aria-label={`actions for ${entry.name}`}
-        >
-          <MoreIcon className="w-[18px] h-[18px] shrink-0" />
-        </button>
+              <MoreIcon className="w-[18px] h-[18px] shrink-0" />
+            </button>
+          </>
+        )}
       </div>
     </div>
   );
