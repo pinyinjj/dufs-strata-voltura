@@ -1,10 +1,17 @@
 const CREDENTIALS_KEY = 'strata-auth';
+const AUTH_COOKIE = 'dufs_auth';
 
 const get_credentials = () => sessionStorage.getItem(CREDENTIALS_KEY);
 
-const set_credentials = (credentials: string) => sessionStorage.setItem(CREDENTIALS_KEY, credentials);
+const set_credentials = (credentials: string) => {
+  sessionStorage.setItem(CREDENTIALS_KEY, credentials);
+  document.cookie = `${AUTH_COOKIE}=${credentials}; Path=/; SameSite=Strict`;
+};
 
-const clear_credentials = () => sessionStorage.removeItem(CREDENTIALS_KEY);
+const clear_credentials = () => {
+  sessionStorage.removeItem(CREDENTIALS_KEY);
+  document.cookie = `${AUTH_COOKIE}=; Path=/; Max-Age=0; SameSite=Strict`;
+};
 
 const encode_credentials = (user: string, pass: string) => btoa(String.fromCharCode(...new TextEncoder().encode(`${user}:${pass}`)));
 

@@ -75,7 +75,8 @@ const App = ({ issue }: AppPropsType) => {
 
   const on_discard = useCallback((action: () => void) => set_modal({ kind: 'discard', action }), []);
   const on_directory_change = useCallback(() => reset_selection.current(), []);
-  const { data, route, route_ref, loading, navigate, refresh, guard, set_dirty, discard, replace_index } = useNavigation({ notify, on_directory_change, on_discard });
+  const on_unauthorized = useCallback(() => set_modal({ kind: 'login' }), []);
+  const { data, route, route_ref, loading, navigate, refresh, guard, set_dirty, discard, replace_index } = useNavigation({ notify, on_directory_change, on_discard, on_unauthorized });
   const { theme, toggle_theme } = useTheme();
   const { sort, change_sort } = useSort();
   const paths = useMemo(() => sort_paths(data.paths ?? [], sort), [data.paths, sort]);
@@ -300,7 +301,8 @@ const App = ({ issue }: AppPropsType) => {
   const sign_out = () => {
     clear_credentials();
     clear_selection();
-    void refresh();
+    replace_index({ ...data, user: null, paths: [], allow_upload: false, allow_delete: false });
+    set_modal({ kind: 'login' });
     notify('signed out');
   };
 
@@ -462,7 +464,7 @@ const App = ({ issue }: AppPropsType) => {
       {menu && <Menu menu={menu} on_close={close_menu} />}
 
       <Modals
-        modal={modal}
+        modal={modal ?? (data.auth && !data.user && !data.allow_search && !data.allow_archive && !(data.paths?.length ?? 0) ? { kind: 'login' } : null)}
         source_href={data.href}
         names={names}
         is_search={is_search}

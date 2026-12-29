@@ -15,6 +15,7 @@ type NavigationOptionsType = {
   notify: (message: string, kind?: ToastKindType) => void;
   on_directory_change: () => void;
   on_discard: (action: () => void) => void;
+  on_unauthorized?: () => void;
 };
 
 type ShortcutsOptionsType = {

@@ -29,7 +29,7 @@ const fetch_text = async (url: string, signal: AbortSignal) => {
 };
 
 const fetch_hash = async (url: string) => {
-  const response = await fetch(`${url}?hash`);
+  const response = await auth_fetch(`${url}?hash`);
   if (!response.ok) throw new RequestFailed('hashing failed', response.status, { url });
   return (await response.text()).trim();
 };

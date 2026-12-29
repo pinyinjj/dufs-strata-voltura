@@ -7,7 +7,7 @@ import type { IndexDataType, LocationType, NavigateOptionsType, NavigationOption
 
 const scroll_key = (route: RouteType) => `${location_key(route)}#${route.view ?? ''}`;
 
-const useNavigation = ({ notify, on_directory_change, on_discard }: NavigationOptionsType) => {
+const useNavigation = ({ notify, on_directory_change, on_discard, on_unauthorized }: NavigationOptionsType) => {
   const [view, set_view] = useState(() => ({ key: location_key(read_route()), data: initial_index }));
   const [route, set_route] = useState(read_route);
   const [loading, set_loading] = useState(false);
@@ -17,9 +17,9 @@ const useNavigation = ({ notify, on_directory_change, on_discard }: NavigationOp
   const scrolls = useRef(new Map<string, number>());
   const restore_for = useRef<string | null>(null);
   const dirty = useRef(false);
-  const callbacks = useRef({ on_directory_change, on_discard });
+  const callbacks = useRef({ on_directory_change, on_discard, on_unauthorized });
   useLayoutEffect(() => {
-    callbacks.current = { on_directory_change, on_discard };
+    callbacks.current = { on_directory_change, on_discard, on_unauthorized };
   });
 
   const load = useCallback(
@@ -36,11 +36,16 @@ const useNavigation = ({ notify, on_directory_change, on_discard }: NavigationOp
         if (data) cache.current.set(key, data);
         if (id !== sequence.current) return;
         if (data) return set_view({ key, data });
-        if (error instanceof RequestFailed && error.status === 401 && get_credentials()) {
-          clear_credentials();
-          cache.current.clear();
-          notify('session expired — signed out', 'error');
-          return attempt();
+        if (error instanceof RequestFailed && error.status === 401) {
+          if (get_credentials()) {
+            clear_credentials();
+            cache.current.clear();
+            notify('session expired — signed out', 'error');
+          } else {
+            notify('authentication required', 'error');
+          }
+          callbacks.current.on_unauthorized?.();
+          return;
         }
         notify(`couldn't load folder: ${error?.message}`, 'error');
       };
