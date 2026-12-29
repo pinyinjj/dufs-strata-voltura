@@ -27,7 +27,7 @@ A Voltura-inspired dark-luxe & daylight custom frontend theme for [dufs](https:/
 - **Voltura Dark & Daylight Themes** — Deep charcoal-olive `#15191a` / `#1d2123` surfaces paired with `#d3f23f` acid-lime accents in dark mode, plus a tuned `#f4f6ef` / `#ffffff` daylight palette with matching hover glows and high-contrast controls.
 - **Drag-and-Drop Move & Folder Picker** — Drag single or multi-selected items directly into subfolders, the `..` parent row, or ancestor breadcrumb pills (with conflict detection), or use the `move to…` dialog on mobile and keyboard.
 - **Works with Both `--auth` and `-A` (No-Auth LAN)** — Shows `sign in` / account controls when `dufs` authentication is enabled, and displays a `LAN · RW` status pill with full upload/move/delete support when running in open `-A` mode.
-- **Single-File Build + Live `config.json`** — All JS/CSS is bundled into one `index.html`; edit `config.json` next to it and reload the browser to customize title, theme, colors, fonts, footer, logo, or chunk size without rebuilding or restarting `dufs`.
+- **Single-File Build + Live `config.json`** — All JS/CSS is bundled into one `index.html`, accompanied by `config.json` and self-hosted `fonts/` (`Space Grotesk`, `Inter`, `JetBrains Mono`) so typography renders identically offline with zero external requests. Edit `config.json` and reload the browser to customize title, theme, colors, fonts, footer, logo, or chunk size without rebuilding or restarting `dufs`.
 - **Full `dufs-strata` Capabilities** — Search (`/`), keyboard navigation, multi-select floating action bar, chunked resumable uploads with equalizer indicator, folder `.zip` download, SHA-256 copy, inline text/code editing (`Ctrl/Cmd+S`), and preview for images, video, audio, PDF, Markdown, and highlighted code.
 
 ---
@@ -46,9 +46,9 @@ The release ships a complete `config.json` next to `index.html`. Any key you omi
     "href": "https://github.com/sigoden/dufs"
   },
   "fonts": {
-    "sans": "\"Inter\", system-ui, sans-serif",
-    "mono": "\"JetBrains Mono\", ui-monospace, monospace",
-    "google": true
+    "sans": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI Variable Text\", \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", \"Cascadia Mono\", \"Cascadia Code\", \"Consolas\", \"Liberation Mono\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Microsoft YaHei\", monospace",
+    "google": "local"
   },
   "upload": {
     "chunk_size": 67108864
@@ -56,7 +56,10 @@ The release ships a complete `config.json` next to `index.html`. Any key you omi
 }
 ```
 
-- Set `"google": false` in offline/isolated LAN environments to skip external Google Fonts requests and use local system fonts cleanly.
+- `fonts.google` supports three modes:
+  - `"local"` *(default)*: loads the bundled self-hosted WOFF2 fonts from `fonts/fonts.css` beside `index.html` with zero external network requests.
+  - `true`: loads fonts from the Google Fonts CDN.
+  - `false`: skips web fonts and uses the built-in modern system & CJK fallback stacks.
 - Set `"logo"` to `"auto"`, a custom image filename placed beside `index.html`, or an array of 6 `#rrggbb` colors.
 
 ---
@@ -72,7 +75,7 @@ npm run lint
 npm run build
 ```
 
-Build outputs are written to `dist/index.html` and `dist/config.json`.
+Build outputs are written to `dist/index.html`, `dist/config.json`, and `dist/fonts/`. Deploy the entire `dist/` folder with `dufs --assets`.
 
 ---
 
@@ -81,4 +84,5 @@ Build outputs are written to `dist/index.html` and `dist/config.json`.
 - Built on [mcking-07/dufs-strata](https://github.com/mcking-07/dufs-strata) (MIT License).
 - Backend powered by [sigoden/dufs](https://github.com/sigoden/dufs).
 - Visual direction and control styling inspired by the public [Voltura](https://uiverse.io/design/systems/voltura) showcase aesthetic (all CSS, components, and SVG marks in this repository are clean-room original implementations; no proprietary files are included).
+- Bundled fonts (`Space Grotesk`, `Inter`, and `JetBrains Mono`) are licensed under the SIL Open Font License 1.1; see [OFL.txt](./public/fonts/OFL.txt).
 - Released under the [MIT License](./LICENSE).

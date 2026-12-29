@@ -18,7 +18,7 @@ const DEFAULTS: ConfigType = {
   fonts: {
     sans: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif',
     mono: '"JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", "Cascadia Code", "Consolas", "Liberation Mono", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", monospace',
-    google: true,
+    google: 'local',
   },
   colors: {
     dark: {
