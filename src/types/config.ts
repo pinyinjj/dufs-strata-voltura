@@ -14,7 +14,9 @@ type PaletteType = {
 
 type FooterType = { text: string; label: string; href: string };
 
-type FontsType = { sans: string; mono: string; google: boolean };
+type FontSourceType = boolean | 'local';
+
+type FontsType = { sans: string; mono: string; google: FontSourceType };
 
 type UploadConfigType = { chunk_size: number };
 
@@ -44,4 +46,4 @@ type OverridesType = {
   upload?: Partial<UploadConfigType>;
 };
 
-export type { ConfigType, FontsType, FooterType, LogoType, OverridesType, PaletteType, ResolvedConfigType, ThemeModeType, UploadConfigType };
+export type { ConfigType, FontSourceType, FontsType, FooterType, LogoType, OverridesType, PaletteType, ResolvedConfigType, ThemeModeType, UploadConfigType };

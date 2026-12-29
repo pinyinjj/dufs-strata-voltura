@@ -21,4 +21,4 @@ const load_overrides = async (): Promise<unknown> => {
 
 const logo_src = ({ tones, file }: LogoType) => (file ? asset_url(file) : `data:image/svg+xml,${encodeURIComponent(logo_svg(tones))}`);
 
-export { load_overrides, logo_src };
+export { asset_url, load_overrides, logo_src };

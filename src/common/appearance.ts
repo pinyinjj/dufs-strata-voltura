@@ -62,7 +62,7 @@ const apply_theme = (mode: ThemeModeType) => {
   if (mode === 'system') matchMedia(PREFERS_LIGHT).addEventListener('change', follow);
 };
 
-const apply_appearance = (config: ConfigType, icon: string) => {
+const apply_appearance = (config: ConfigType, icon: string, local_fonts_href?: string) => {
   const css = appearance_css(config);
   element('style', STYLE_ID).textContent = css;
   safe(() => localStorage.setItem(APPEARANCE_KEY, css))();
@@ -71,10 +71,14 @@ const apply_appearance = (config: ConfigType, icon: string) => {
   const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
   if (favicon) favicon.href = icon;
 
-  if (!config.fonts.google) return;
+  const href = config.fonts.google === true ? fonts_url(config) : config.fonts.google === 'local' ? local_fonts_href : undefined;
+  if (!href) {
+    document.getElementById(FONTS_ID)?.remove();
+    return;
+  }
   const fonts = element('link', FONTS_ID);
   fonts.rel = 'stylesheet';
-  fonts.href = fonts_url(config);
+  fonts.href = href;
 };
 
 export { appearance_css, apply_appearance, choose_theme };

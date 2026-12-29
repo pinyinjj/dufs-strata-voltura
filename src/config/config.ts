@@ -1,5 +1,5 @@
 import { logo_tones } from '../common';
-import type { ConfigType, FooterType, LogoType, OverridesType, PaletteType, ResolvedConfigType, ThemeModeType } from '../types';
+import type { ConfigType, FontSourceType, FooterType, LogoType, OverridesType, PaletteType, ResolvedConfigType, ThemeModeType } from '../types';
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -15,7 +15,11 @@ const DEFAULTS: ConfigType = {
   title: 'Voltura',
   theme: 'dark',
   footer: FOOTER,
-  fonts: { sans: '"Inter", system-ui, sans-serif', mono: '"JetBrains Mono", ui-monospace, monospace', google: true },
+  fonts: {
+    sans: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif',
+    mono: '"JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", "Cascadia Code", "Consolas", "Liberation Mono", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", monospace',
+    google: true,
+  },
   colors: {
     dark: {
       bg: '#15191a',
@@ -52,7 +56,7 @@ const is_object = (value: unknown): value is Record<string, unknown> => typeof v
 const is_text = (value: unknown): value is string => typeof value === 'string' && !!value.trim();
 const is_hex = (value: unknown): value is string => typeof value === 'string' && HEX.test(value);
 const is_mode = (value: unknown): value is ThemeModeType => THEME_MODES.has(value);
-const is_flag = (value: unknown): value is boolean => typeof value === 'boolean';
+const is_font_source = (value: unknown): value is FontSourceType => typeof value === 'boolean' || value === 'local';
 const is_chunk = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= MINIMUM_CHUNK;
 
 const resolve = (input: unknown): ResolvedConfigType => {
@@ -112,7 +116,7 @@ const resolve = (input: unknown): ResolvedConfigType => {
     fonts: {
       sans: pick(fonts.sans, DEFAULTS.fonts.sans, is_text, 'fonts.sans', 'must be a non-empty string'),
       mono: pick(fonts.mono, DEFAULTS.fonts.mono, is_text, 'fonts.mono', 'must be a non-empty string'),
-      google: pick(fonts.google, DEFAULTS.fonts.google, is_flag, 'fonts.google', 'must be true or false'),
+      google: pick(fonts.google, DEFAULTS.fonts.google, is_font_source, 'fonts.google', 'must be true, false or "local"'),
     },
     colors: { dark, light: palette(colors.light, DEFAULTS.colors.light, 'colors.light') },
     logo: brand(root.logo, dark.accent),
